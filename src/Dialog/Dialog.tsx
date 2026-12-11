@@ -199,14 +199,14 @@ const Dialog = ({
       {title && (
         <StyledDialogTitle style={titleStyle} {...titleProps}>
           {(titleIcon || title) && (
-            <Box display='flex' fontSize={17}>
+            <Box sx={{ display: 'flex', fontSize: 17 }}>
               {titleIcon && (
-                <Box display='flex' alignItems='center' marginRight='7px'>
-                  <Icon style={{ fontSize: '22px' }}>{titleIcon}</Icon>
+                <Box sx={{ display: 'flex', alignItems: 'center', marginRight: '7px' }}>
+                  <Icon sx={{ fontSize: '22px' }}>{titleIcon}</Icon>
                 </Box>
               )}
               {title && (
-                <Box display='flex' alignItems='center'>
+                <Box sx={{ display: 'flex', alignItems: 'center' }}>
                   {title}
                   {subTitle && <div className='Dialog-SubTitle'>&nbsp;-&nbsp;{subTitle}</div>}
                 </Box>

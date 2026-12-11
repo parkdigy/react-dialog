@@ -3,12 +3,6 @@
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-function _arrayWithHoles(r) {
-  if (Array.isArray(r)) return r;
-}
-function _arrayWithoutHoles(r) {
-  if (Array.isArray(r)) return _arrayLikeToArray(r);
-}
 function _defineProperty(e, r, t) {
   return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
     value: t,
@@ -27,33 +21,39 @@ function _extends() {
   }, _extends.apply(null, arguments);
 }
 function _iterableToArray(r) {
-  if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r);
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value);
+    return o;
+  }
 }
-function _iterableToArrayLimit(r, l) {
-  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (null != t) {
-    var e,
+function _iterableToArrayLimit(r, t) {
+  var e = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    var l,
       n,
       i,
-      u,
-      a = [],
-      f = true,
-      o = false;
+      a,
+      u = [],
+      o = true,
+      f = false;
     try {
-      if (i = (t = t.call(r)).next, 0 === l) {
-        if (Object(t) !== t) return;
-        f = !1;
-      } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0);
+      if (i = (e = e.call(r)).next, 0 === t) {
+        if (Object(e) !== e) return;
+        o = !1;
+      } else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = !0);
     } catch (r) {
-      o = true, n = r;
+      f = true, n = r;
     } finally {
       try {
-        if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return;
+        if (!o && null != e.return && (a = e.return(), Object(a) !== a)) return;
       } finally {
-        if (o) throw n;
+        if (f) throw n;
       }
     }
-    return a;
+    return u;
   }
 }
 function _nonIterableRest() {
@@ -104,7 +104,7 @@ function _objectWithoutPropertiesLoose(r, e) {
   return t;
 }
 function _slicedToArray(r, e) {
-  return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
 }
 function _taggedTemplateLiteral(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, {
@@ -114,7 +114,8 @@ function _taggedTemplateLiteral(e, t) {
   }));
 }
 function _toConsumableArray(r) {
-  return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread();
+  var a = _iterableToArray(r);
+  return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread();
 }
 function _toPrimitive(t, e) {
   if ("object" != typeof t || !t) return t;
@@ -140,7 +141,7 @@ function _unsupportedIterableToArray(r, a) {
 var _excluded$4 = ["ref", "content", "contentProps", "color", "titleIcon", "title", "titleProps", "subTitle", "actions", "margin", "hideClose", "autoClose", "backdropClose", "escapeClose", "fullHeight", "disableEnforceFocus", "onShow", "onRequestClose", "onClose", "onCommands"];
 var __disableEnforceFocusListeners = [];
 var Dialog = function Dialog(t0) {
-  var _titleProps$style$bac, _titleProps, _titleProps$style$col, _titleProps2, _contentProps;
+  var _titleProps$style$bac, _titleProps$style, _titleProps$style$col, _titleProps$style2;
   var $ = compilerRuntime.c(86);
   var actions;
   var autoClose;
@@ -257,16 +258,15 @@ var Dialog = function Dialog(t0) {
   }
   var t3;
   if ($[22] !== initTitleIcon) {
-    var _initTitleIcon;
-    t3 = (_initTitleIcon = initTitleIcon) === null || _initTitleIcon === void 0 ? void 0 : _initTitleIcon.replace(/[A-Z]/g, _temp);
+    t3 = initTitleIcon === null || initTitleIcon === void 0 ? void 0 : initTitleIcon.replace(/[A-Z]/g, _temp);
     $[22] = initTitleIcon;
     $[23] = t3;
   } else {
     t3 = $[23];
   }
   var titleIcon = t3;
-  var t4 = (_titleProps$style$bac = (_titleProps = titleProps) === null || _titleProps === void 0 || (_titleProps = _titleProps.style) === null || _titleProps === void 0 ? void 0 : _titleProps.backgroundColor) !== null && _titleProps$style$bac !== void 0 ? _titleProps$style$bac : theme.palette[color].main;
-  var t5 = (_titleProps$style$col = (_titleProps2 = titleProps) === null || _titleProps2 === void 0 || (_titleProps2 = _titleProps2.style) === null || _titleProps2 === void 0 ? void 0 : _titleProps2.color) !== null && _titleProps$style$col !== void 0 ? _titleProps$style$col : theme.palette[color].contrastText;
+  var t4 = (_titleProps$style$bac = titleProps === null || titleProps === void 0 || (_titleProps$style = titleProps.style) === null || _titleProps$style === void 0 ? void 0 : _titleProps$style.backgroundColor) !== null && _titleProps$style$bac !== void 0 ? _titleProps$style$bac : theme.palette[color].main;
+  var t5 = (_titleProps$style$col = titleProps === null || titleProps === void 0 || (_titleProps$style2 = titleProps.style) === null || _titleProps$style2 === void 0 ? void 0 : _titleProps$style2.color) !== null && _titleProps$style$col !== void 0 ? _titleProps$style$col : theme.palette[color].contrastText;
   var t6;
   if ($[24] !== t4 || $[25] !== t5) {
     t6 = {
@@ -282,7 +282,7 @@ var Dialog = function Dialog(t0) {
   var titleStyle = t6;
   var t7 = title ? 23 : undefined;
   var t8 = actions ? 15 : undefined;
-  var t9 = (_contentProps = contentProps) === null || _contentProps === void 0 ? void 0 : _contentProps.style;
+  var t9 = contentProps === null || contentProps === void 0 ? void 0 : contentProps.style;
   var t10;
   if ($[27] !== t7 || $[28] !== t8 || $[29] !== t9) {
     t10 = _objectSpread2({
@@ -403,8 +403,7 @@ var Dialog = function Dialog(t0) {
   var t20;
   if ($[48] !== onCommands) {
     t20 = function t20(cmd) {
-      var _onCommands;
-      return (_onCommands = onCommands) === null || _onCommands === void 0 ? void 0 : _onCommands(cmd);
+      return onCommands === null || onCommands === void 0 ? void 0 : onCommands(cmd);
     };
     $[48] = onCommands;
     $[49] = t20;
@@ -476,19 +475,25 @@ var Dialog = function Dialog(t0) {
     t25 = title && /*#__PURE__*/React.createElement(StyledDialogTitle, _extends({
       style: titleStyle
     }, titleProps), (titleIcon || title) && /*#__PURE__*/React.createElement(material.Box, {
-      display: "flex",
-      fontSize: 17
+      sx: {
+        display: "flex",
+        fontSize: 17
+      }
     }, titleIcon && /*#__PURE__*/React.createElement(material.Box, {
-      display: "flex",
-      alignItems: "center",
-      marginRight: "7px"
+      sx: {
+        display: "flex",
+        alignItems: "center",
+        marginRight: "7px"
+      }
     }, /*#__PURE__*/React.createElement(material.Icon, {
-      style: {
+      sx: {
         fontSize: "22px"
       }
     }, titleIcon)), title && /*#__PURE__*/React.createElement(material.Box, {
-      display: "flex",
-      alignItems: "center"
+      sx: {
+        display: "flex",
+        alignItems: "center"
+      }
     }, title, subTitle && /*#__PURE__*/React.createElement("div", {
       className: "Dialog-SubTitle"
     }, "\xA0-\xA0", subTitle))), !hideClose && /*#__PURE__*/React.createElement(StyleDialogTitleCloseButton, {
@@ -694,8 +699,7 @@ var AlertDialog = function AlertDialog(t0) {
   var t5;
   if ($[10] !== onCommands) {
     t5 = function t5(cmd) {
-      var _onCommands;
-      return (_onCommands = onCommands) === null || _onCommands === void 0 ? void 0 : _onCommands(cmd);
+      return onCommands === null || onCommands === void 0 ? void 0 : onCommands(cmd);
     };
     $[10] = onCommands;
     $[11] = t5;
@@ -760,7 +764,7 @@ var AlertDialog = function AlertDialog(t0) {
   return t9;
 };var _excluded$1 = ["ref", "type", "content", "style", "maxWidth", "confirmButtonLabel", "confirmButtonProps", "cancelButtonLabel", "cancelButtonProps", "onShow", "onClose", "onConfirm", "onCancel", "onCommands"];
 var ConfirmDialog = function ConfirmDialog(t0) {
-  var $ = compilerRuntime.c(61);
+  var $ = compilerRuntime.c(63);
   var cancelButtonProps;
   var confirmButtonProps;
   var content;
@@ -912,8 +916,7 @@ var ConfirmDialog = function ConfirmDialog(t0) {
   var t7;
   if ($[20] !== onCommands) {
     t7 = function t7(cmd) {
-      var _onCommands;
-      return (_onCommands = onCommands) === null || _onCommands === void 0 ? void 0 : _onCommands(cmd);
+      return onCommands === null || onCommands === void 0 ? void 0 : onCommands(cmd);
     };
     $[20] = onCommands;
     $[21] = t7;
@@ -962,105 +965,115 @@ var ConfirmDialog = function ConfirmDialog(t0) {
     t11 = $[29];
   }
   var t12;
-  if ($[30] !== content || $[31] !== textColor) {
-    t12 = /*#__PURE__*/React.createElement(material.Box, {
+  if ($[30] !== textColor) {
+    t12 = {
       textAlign: "center",
       py: 2,
       fontSize: 14,
       color: textColor
-    }, content);
-    $[30] = content;
-    $[31] = textColor;
-    $[32] = t12;
+    };
+    $[30] = textColor;
+    $[31] = t12;
   } else {
-    t12 = $[32];
+    t12 = $[31];
   }
   var t13;
-  if ($[33] === Symbol["for"]("react.memo_cache_sentinel")) {
-    t13 = {
+  if ($[32] !== content || $[33] !== t12) {
+    t13 = /*#__PURE__*/React.createElement(material.Box, {
+      sx: t12
+    }, content);
+    $[32] = content;
+    $[33] = t12;
+    $[34] = t13;
+  } else {
+    t13 = $[34];
+  }
+  var t14;
+  if ($[35] === Symbol["for"]("react.memo_cache_sentinel")) {
+    t14 = {
       flex: 1,
       color: "#fff",
       backgroundColor: "#9f9f9f"
     };
-    $[33] = t13;
-  } else {
-    t13 = $[33];
-  }
-  var t14;
-  if ($[34] !== onCancel) {
-    t14 = function t14() {
-      return onCancel && onCancel(commands);
-    };
-    $[34] = onCancel;
     $[35] = t14;
   } else {
     t14 = $[35];
   }
   var t15;
-  if ($[36] !== cancelButtonLabel || $[37] !== cancelButtonProps || $[38] !== t14) {
-    t15 = /*#__PURE__*/React.createElement(DialogActionButton, _extends({
-      variant: "contained",
-      size: "large",
-      style: t13
-    }, cancelButtonProps, {
-      onClick: t14
-    }), cancelButtonLabel);
-    $[36] = cancelButtonLabel;
-    $[37] = cancelButtonProps;
-    $[38] = t14;
-    $[39] = t15;
+  if ($[36] !== onCancel) {
+    t15 = function t15() {
+      return onCancel && onCancel(commands);
+    };
+    $[36] = onCancel;
+    $[37] = t15;
   } else {
-    t15 = $[39];
+    t15 = $[37];
   }
   var t16;
-  if ($[40] === Symbol["for"]("react.memo_cache_sentinel")) {
-    t16 = {
-      flex: 1
-    };
-    $[40] = t16;
+  if ($[38] !== cancelButtonLabel || $[39] !== cancelButtonProps || $[40] !== t15) {
+    t16 = /*#__PURE__*/React.createElement(DialogActionButton, _extends({
+      variant: "contained",
+      size: "large",
+      style: t14
+    }, cancelButtonProps, {
+      onClick: t15
+    }), cancelButtonLabel);
+    $[38] = cancelButtonLabel;
+    $[39] = cancelButtonProps;
+    $[40] = t15;
+    $[41] = t16;
   } else {
-    t16 = $[40];
+    t16 = $[41];
   }
   var t17;
-  if ($[41] !== onConfirm) {
-    t17 = function t17() {
-      return onConfirm && onConfirm(commands);
+  if ($[42] === Symbol["for"]("react.memo_cache_sentinel")) {
+    t17 = {
+      flex: 1
     };
-    $[41] = onConfirm;
     $[42] = t17;
   } else {
     t17 = $[42];
   }
   var t18;
-  if ($[43] !== color || $[44] !== confirmButtonLabel || $[45] !== confirmButtonProps || $[46] !== t17) {
-    t18 = /*#__PURE__*/React.createElement(DialogActionButton, _extends({
+  if ($[43] !== onConfirm) {
+    t18 = function t18() {
+      return onConfirm && onConfirm(commands);
+    };
+    $[43] = onConfirm;
+    $[44] = t18;
+  } else {
+    t18 = $[44];
+  }
+  var t19;
+  if ($[45] !== color || $[46] !== confirmButtonLabel || $[47] !== confirmButtonProps || $[48] !== t18) {
+    t19 = /*#__PURE__*/React.createElement(DialogActionButton, _extends({
       variant: "contained",
       size: "large",
       color: color,
-      style: t16
+      style: t17
     }, confirmButtonProps, {
-      onClick: t17
+      onClick: t18
     }), confirmButtonLabel);
-    $[43] = color;
-    $[44] = confirmButtonLabel;
-    $[45] = confirmButtonProps;
-    $[46] = t17;
-    $[47] = t18;
+    $[45] = color;
+    $[46] = confirmButtonLabel;
+    $[47] = confirmButtonProps;
+    $[48] = t18;
+    $[49] = t19;
   } else {
-    t18 = $[47];
-  }
-  var t19;
-  if ($[48] !== t15 || $[49] !== t18) {
-    t19 = /*#__PURE__*/React.createElement(React.Fragment, null, t15, t18);
-    $[48] = t15;
-    $[49] = t18;
-    $[50] = t19;
-  } else {
-    t19 = $[50];
+    t19 = $[49];
   }
   var t20;
-  if ($[51] !== color || $[52] !== maxWidth || $[53] !== props || $[54] !== t10 || $[55] !== t11 || $[56] !== t12 || $[57] !== t19 || $[58] !== t8 || $[59] !== t9) {
-    t20 = /*#__PURE__*/React.createElement(Dialog, _extends({
+  if ($[50] !== t16 || $[51] !== t19) {
+    t20 = /*#__PURE__*/React.createElement(React.Fragment, null, t16, t19);
+    $[50] = t16;
+    $[51] = t19;
+    $[52] = t20;
+  } else {
+    t20 = $[52];
+  }
+  var t21;
+  if ($[53] !== color || $[54] !== maxWidth || $[55] !== props || $[56] !== t10 || $[57] !== t11 || $[58] !== t13 || $[59] !== t20 || $[60] !== t8 || $[61] !== t9) {
+    t21 = /*#__PURE__*/React.createElement(Dialog, _extends({
       ref: dialogRef,
       maxWidth: maxWidth,
       color: color,
@@ -1070,23 +1083,23 @@ var ConfirmDialog = function ConfirmDialog(t0) {
       onClose: t10,
       onRequestClose: t11
     }, props, {
-      content: t12,
-      actions: t19
+      content: t13,
+      actions: t20
     }));
-    $[51] = color;
-    $[52] = maxWidth;
-    $[53] = props;
-    $[54] = t10;
-    $[55] = t11;
-    $[56] = t12;
-    $[57] = t19;
-    $[58] = t8;
-    $[59] = t9;
-    $[60] = t20;
+    $[53] = color;
+    $[54] = maxWidth;
+    $[55] = props;
+    $[56] = t10;
+    $[57] = t11;
+    $[58] = t13;
+    $[59] = t20;
+    $[60] = t8;
+    $[61] = t9;
+    $[62] = t21;
   } else {
-    t20 = $[60];
+    t21 = $[62];
   }
-  return t20;
+  return t21;
 };var ErrorCatcher = reactUseErrorBoundary.withErrorBoundary(function (_ref) {
   var children = _ref.children,
     onError = _ref.onError;

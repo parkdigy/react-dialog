@@ -104,11 +104,7 @@ const ConfirmDialog = ({
       onClose={() => onClose && onClose()}
       onRequestClose={() => onCancel && onCancel(commands)}
       {...props}
-      content={
-        <Box textAlign='center' py={2} fontSize={14} color={textColor}>
-          {content}
-        </Box>
-      }
+      content={<Box sx={{ textAlign: 'center', py: 2, fontSize: 14, color: textColor }}>{content}</Box>}
       actions={
         <>
           <DialogActionButton
