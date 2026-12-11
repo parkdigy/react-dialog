@@ -20,7 +20,7 @@ const DefaultLayout = () => {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <DialogContextProvider>
-        <AdminLayout.DefaultLayout logo='react-hook' menu={menu}>
+        <AdminLayout.DefaultLayout logo='react-dialog' menu={menu}>
           <MainRouter />
         </AdminLayout.DefaultLayout>
       </DialogContextProvider>
