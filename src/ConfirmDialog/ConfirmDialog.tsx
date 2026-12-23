@@ -1,15 +1,15 @@
 import React, { useMemo, useRef } from 'react';
 import { type ConfirmDialogCommands, type ConfirmDialogProps as Props } from './ConfirmDialog.types';
-import { Dialog, type DialogCommands, type DialogProps } from '../Dialog';
+import { Dialog, type DialogCommands } from '../Dialog';
 import { DialogActionButton } from '../DialogActionButton';
-import { Box, useTheme } from '@mui/material';
+import { Box } from '@mui/material';
 import { useForwardRef } from '@pdg/react-hook';
 
 const ConfirmDialog = ({
   ref,
-  type = 'default',
   content,
-  style: initStyle,
+  color,
+  style,
   maxWidth = 'xs',
   confirmButtonLabel = '확인',
   confirmButtonProps,
@@ -23,57 +23,10 @@ const ConfirmDialog = ({
   ...props
 }: Props) => {
   /********************************************************************************************************************
-   * Use
-   * ******************************************************************************************************************/
-
-  const theme = useTheme();
-
-  /********************************************************************************************************************
    * Ref
    * ******************************************************************************************************************/
 
   const dialogRef = useRef<DialogCommands>(null);
-
-  /********************************************************************************************************************
-   * color, textColor
-   * ******************************************************************************************************************/
-
-  const { color, textColor } = useMemo(() => {
-    let _color: DialogProps['color'];
-    let _textColor: string;
-
-    switch (type) {
-      case 'primary':
-        _color = 'info';
-        _textColor = theme.palette.primary.main;
-        break;
-      case 'secondary':
-        _color = 'secondary';
-        _textColor = theme.palette.secondary.main;
-        break;
-      case 'info':
-        _color = 'info';
-        _textColor = theme.palette.info.main;
-        break;
-      case 'success':
-        _color = 'success';
-        _textColor = theme.palette.success.main;
-        break;
-      case 'warning':
-        _color = 'warning';
-        _textColor = theme.palette.warning.main;
-        break;
-      case 'error':
-        _color = 'error';
-        _textColor = theme.palette.error.main;
-        break;
-      default:
-        _color = 'primary';
-        _textColor = theme.palette.text.primary;
-    }
-
-    return { color: _color, textColor: _textColor };
-  }, [theme, type]);
 
   /********************************************************************************************************************
    * Commands
@@ -99,12 +52,12 @@ const ConfirmDialog = ({
       maxWidth={maxWidth}
       color={color}
       escapeClose={true}
-      style={{ zIndex: 1399, ...initStyle }}
+      style={{ zIndex: 1399, ...style }}
       onShow={() => onShow && onShow()}
       onClose={() => onClose && onClose()}
       onRequestClose={() => onCancel && onCancel(commands)}
       {...props}
-      content={<Box sx={{ textAlign: 'center', py: 2, fontSize: 14, color: textColor }}>{content}</Box>}
+      content={<Box sx={{ textAlign: 'center', py: 2, fontSize: 14 }}>{content}</Box>}
       actions={
         <>
           <DialogActionButton

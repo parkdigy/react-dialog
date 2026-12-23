@@ -24,7 +24,13 @@ const Home = () => {
     alertDialog({
       title: 'Title',
       subTitle: 'Sub Title',
-      content: '오류가 발생했습니다. 잠시 후 다시 시도해주세요.',
+      content: (
+        <p>
+          오류가 발생했습니다.
+          <br />
+          잠시 후 다시 시도해 주세요.
+        </p>
+      ),
       color: 'secondary',
       onShow() {
         ll('alertDialog show');
@@ -37,10 +43,16 @@ const Home = () => {
 
   const handleConfirmDialogClick = useCallback(() => {
     confirmDialog({
-      type: 'error',
       title: 'Title',
       subTitle: 'Sub Title',
-      content: '오류가 발생했습니다. 다시 시도하시겠습니까?',
+      color: 'error',
+      content: (
+        <p>
+          오류가 발생했습니다.
+          <br />
+          다시 시도하시겠습니까?
+        </p>
+      ),
       onShow() {
         ll('confirmDialog show');
       },

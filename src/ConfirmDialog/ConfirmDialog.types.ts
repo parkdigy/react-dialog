@@ -8,10 +8,9 @@ export type ConfirmDialogCommandsRefFunction = (commands: ConfirmDialogCommands 
 
 export interface ConfirmDialogProps extends Omit<
   DialogProps,
-  'ref' | 'commandsRef' | 'actions' | 'autoClose' | 'backdropClose' | 'escapeClose' | 'onRequestClose' | 'color'
+  'ref' | 'commandsRef' | 'actions' | 'autoClose' | 'backdropClose' | 'escapeClose' | 'onRequestClose'
 > {
   ref?: React.Ref<ConfirmDialogCommands>;
-  type?: 'default' | 'primary' | 'secondary' | 'error' | 'warning' | 'info' | 'success';
   confirmButtonLabel?: ReactNode;
   confirmButtonProps?: Omit<ButtonProps, 'children' | 'onClick'>;
   cancelButtonLabel?: ReactNode;

@@ -3,10 +3,12 @@ import { type AlertDialogCommands, type AlertDialogProps as Props } from './Aler
 import { Dialog, type DialogCommands } from '../Dialog';
 import { DialogActionButton } from '../DialogActionButton';
 import { useForwardRef } from '@pdg/react-hook';
+import { Box } from '@mui/material';
 
 const AlertDialog = ({
   ref,
   color = 'primary',
+  content,
   style,
   maxWidth = 'xs',
   confirmButtonLabel = '확인',
@@ -49,9 +51,21 @@ const AlertDialog = ({
         zIndex: 1399,
         ...style,
       }}
+      content={
+        <Box sx={{ textAlign: 'center', py: 2, fontSize: 14 }} color={color}>
+          {content}
+        </Box>
+      }
       {...props}
       actions={
-        <DialogActionButton variant='text' {...confirmButtonProps} onClick={() => dialogRef.current?.close()}>
+        <DialogActionButton
+          variant='contained'
+          size='large'
+          style={{ flex: 1 }}
+          color={color}
+          {...confirmButtonProps}
+          onClick={() => dialogRef.current?.close()}
+        >
           {confirmButtonLabel}
         </DialogActionButton>
       }
