@@ -17,4 +17,5 @@ export interface DialogContextValue {
   pushDialog: PushDialog;
   alertDialog: (props: AlertDialogProps) => void;
   confirmDialog: (props: ConfirmDialogProps) => void;
+  closeAll: () => void;
 }

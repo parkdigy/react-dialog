@@ -11,7 +11,7 @@ const DialogContextProvider = ({ children }: Props) => {
    * ******************************************************************************************************************/
 
   const dialogKeyRef = useRef(0);
-  const dialogIdsRef = useRef<Record<string, any>>({});
+  const pendingDialogsRef = useRef(new Map<React.JSX.Element, () => void>());
 
   /********************************************************************************************************************
    * State
@@ -24,13 +24,12 @@ const DialogContextProvider = ({ children }: Props) => {
    * ******************************************************************************************************************/
 
   const handleShow = (dialog: React.JSX.Element, id: string, onShow?: (id: string) => void) => {
-    dialogIdsRef.current[id] = dialog;
+    if (!pendingDialogsRef.current.has(dialog)) return;
     onShow?.(id);
   };
 
-  const handleClose = (id: string, onClose?: (id: string) => void) => {
-    const dialog = dialogIdsRef.current[id];
-    if (dialog) {
+  const handleClose = (dialog: React.JSX.Element, id: string, onClose?: (id: string) => void) => {
+    if (pendingDialogsRef.current.delete(dialog)) {
       setDialogs((dialogs) => {
         const idx = dialogs.indexOf(dialog);
         if (idx > -1) {
@@ -42,9 +41,8 @@ const DialogContextProvider = ({ children }: Props) => {
         }
       });
 
-      delete dialogIdsRef.current[id];
+      onClose?.(id);
     }
-    onClose?.(id);
   };
 
   /********************************************************************************************************************
@@ -71,11 +69,12 @@ const DialogContextProvider = ({ children }: Props) => {
           handleShow(dialog, dialogId, onShow);
         }}
         onClose={() => {
-          handleClose(dialogId, onClose);
+          handleClose(dialog, dialogId, onClose);
         }}
       />
     );
 
+    pendingDialogsRef.current.set(dialog, () => (onClose as ((id: string) => void) | undefined)?.(dialogId));
     setDialogs((dialogs) => {
       return [...dialogs, dialog];
     });
@@ -98,10 +97,11 @@ const DialogContextProvider = ({ children }: Props) => {
         key={dialogKeyRef.current}
         {...otherProps}
         onShow={() => handleShow(dialog, dialogId, onShow)}
-        onClose={() => handleClose(dialogId, onClose)}
+        onClose={() => handleClose(dialog, dialogId, onClose)}
       />
     );
 
+    pendingDialogsRef.current.set(dialog, () => (onClose as ((id: string) => void) | undefined)?.(dialogId));
     setDialogs((dialogs) => {
       return [...dialogs, dialog];
     });
@@ -118,15 +118,25 @@ const DialogContextProvider = ({ children }: Props) => {
             handleShow(dialog, dialogId, props?.onShow);
           },
           onClose: () => {
-            handleClose(dialogId, props?.onClose);
+            handleClose(dialog, dialogId, props?.onClose);
           },
         })}
       </DialogErrorBoundary>
     );
 
+    pendingDialogsRef.current.set(dialog, () =>
+      (props?.onClose as ((id: string) => void) | undefined)?.(dialogId)
+    );
     setDialogs((dialogs) => {
       return [...dialogs, dialog];
     });
+  }, []);
+
+  const closeAll = useCallback(() => {
+    const callbacks = [...pendingDialogsRef.current.values()];
+    pendingDialogsRef.current.clear();
+    setDialogs([]);
+    callbacks.forEach((onClose) => onClose());
   }, []);
 
   /********************************************************************************************************************
@@ -134,7 +144,7 @@ const DialogContextProvider = ({ children }: Props) => {
    * ******************************************************************************************************************/
 
   return (
-    <DialogContext.Provider value={{ pushDialog, alertDialog, confirmDialog }}>
+    <DialogContext.Provider value={{ pushDialog, alertDialog, confirmDialog, closeAll }}>
       {children}
       {dialogs}
     </DialogContext.Provider>

@@ -258,7 +258,7 @@ var Dialog = function Dialog(t0) {
   }
   var t3;
   if ($[22] !== initTitleIcon) {
-    t3 = initTitleIcon === null || initTitleIcon === void 0 ? void 0 : initTitleIcon.replace(/[A-Z]/g, _temp);
+    t3 = initTitleIcon === null || initTitleIcon === void 0 ? void 0 : initTitleIcon.replace(/[A-Z]/g, _temp$1);
     $[22] = initTitleIcon;
     $[23] = t3;
   } else {
@@ -597,7 +597,7 @@ var StyleDialogTitleCloseButton = material.styled(material.IconButton)(function 
 });
 var StyledDialogContent = material.styled(material.DialogContent)(_templateObject2 || (_templateObject2 = _taggedTemplateLiteral(["\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n"])));
 var StyledDialogActions = material.styled(material.DialogActions)(_templateObject3 || (_templateObject3 = _taggedTemplateLiteral(["\n  padding-left: 20px;\n  padding-right: 15px;\n"])));
-function _temp(letter, idx) {
+function _temp$1(letter, idx) {
   return "".concat(idx > 0 ? "_" : "").concat(letter.toLowerCase());
 }var _templateObject;
 var _excluded$3 = ["variant"];
@@ -1128,17 +1128,17 @@ var DialogErrorBoundary = function DialogErrorBoundary(t0) {
 };var _excluded = ["onShow", "onClose"],
   _excluded2 = ["onShow", "onClose"];
 var DialogContextProvider = function DialogContextProvider(t0) {
-  var $ = compilerRuntime.c(11);
+  var $ = compilerRuntime.c(12);
   var children = t0.children;
   var dialogKeyRef = React.useRef(0);
   var t1;
   if ($[0] === Symbol["for"]("react.memo_cache_sentinel")) {
-    t1 = {};
+    t1 = new Map();
     $[0] = t1;
   } else {
     t1 = $[0];
   }
-  var dialogIdsRef = React.useRef(t1);
+  var pendingDialogsRef = React.useRef(t1);
   var t2;
   if ($[1] === Symbol["for"]("react.memo_cache_sentinel")) {
     t2 = [];
@@ -1153,7 +1153,9 @@ var DialogContextProvider = function DialogContextProvider(t0) {
   var t3;
   if ($[2] === Symbol["for"]("react.memo_cache_sentinel")) {
     t3 = function t3(dialog, id, onShow) {
-      dialogIdsRef.current[id] = dialog;
+      if (!pendingDialogsRef.current.has(dialog)) {
+        return;
+      }
       onShow === null || onShow === void 0 || onShow(id);
     };
     $[2] = t3;
@@ -1163,9 +1165,8 @@ var DialogContextProvider = function DialogContextProvider(t0) {
   var handleShow = t3;
   var t4;
   if ($[3] === Symbol["for"]("react.memo_cache_sentinel")) {
-    t4 = function t4(id_0, onClose) {
-      var dialog_0 = dialogIdsRef.current[id_0];
-      if (dialog_0) {
+    t4 = function t4(dialog_0, id_0, onClose) {
+      if (pendingDialogsRef.current["delete"](dialog_0)) {
         setDialogs(function (dialogs_0) {
           var idx = dialogs_0.indexOf(dialog_0);
           if (idx > -1) {
@@ -1176,9 +1177,8 @@ var DialogContextProvider = function DialogContextProvider(t0) {
             return dialogs_0;
           }
         });
-        delete dialogIdsRef.current[id_0];
+        onClose === null || onClose === void 0 || onClose(id_0);
       }
-      onClose === null || onClose === void 0 || onClose(id_0);
     };
     $[3] = t4;
   } else {
@@ -1205,9 +1205,12 @@ var DialogContextProvider = function DialogContextProvider(t0) {
           handleShow(dialog_1, dialogId, onShow_0);
         },
         onClose: function onClose() {
-          handleClose(dialogId, onClose_0);
+          handleClose(dialog_1, dialogId, onClose_0);
         }
       }));
+      pendingDialogsRef.current.set(dialog_1, function () {
+        return onClose_0 === null || onClose_0 === void 0 ? void 0 : onClose_0(dialogId);
+      });
       setDialogs(function (dialogs_1) {
         return [].concat(_toConsumableArray(dialogs_1), [dialog_1]);
       });
@@ -1237,9 +1240,12 @@ var DialogContextProvider = function DialogContextProvider(t0) {
           return handleShow(dialog_2, dialogId_0, onShow_1);
         },
         onClose: function onClose() {
-          return handleClose(dialogId_0, onClose_1);
+          return handleClose(dialog_2, dialogId_0, onClose_1);
         }
       }));
+      pendingDialogsRef.current.set(dialog_2, function () {
+        return onClose_1 === null || onClose_1 === void 0 ? void 0 : onClose_1(dialogId_0);
+      });
       setDialogs(function (dialogs_2) {
         return [].concat(_toConsumableArray(dialogs_2), [dialog_2]);
       });
@@ -1262,9 +1268,13 @@ var DialogContextProvider = function DialogContextProvider(t0) {
           handleShow(dialog_3, dialogId_1, props_1 === null || props_1 === void 0 ? void 0 : props_1.onShow);
         },
         onClose: function onClose() {
-          handleClose(dialogId_1, props_1 === null || props_1 === void 0 ? void 0 : props_1.onClose);
+          handleClose(dialog_3, dialogId_1, props_1 === null || props_1 === void 0 ? void 0 : props_1.onClose);
         }
       })));
+      pendingDialogsRef.current.set(dialog_3, function () {
+        var _props_1$onClose;
+        return props_1 === null || props_1 === void 0 || (_props_1$onClose = props_1.onClose) === null || _props_1$onClose === void 0 ? void 0 : _props_1$onClose.call(props_1, dialogId_1);
+      });
       setDialogs(function (dialogs_3) {
         return [].concat(_toConsumableArray(dialogs_3), [dialog_3]);
       });
@@ -1276,28 +1286,45 @@ var DialogContextProvider = function DialogContextProvider(t0) {
   var pushDialog = t7;
   var t8;
   if ($[7] === Symbol["for"]("react.memo_cache_sentinel")) {
-    t8 = {
-      pushDialog: pushDialog,
-      alertDialog: alertDialog,
-      confirmDialog: confirmDialog
+    t8 = function t8() {
+      var callbacks = _toConsumableArray(pendingDialogsRef.current.values());
+      pendingDialogsRef.current.clear();
+      setDialogs([]);
+      callbacks.forEach(_temp);
     };
     $[7] = t8;
   } else {
     t8 = $[7];
   }
+  var closeAll = t8;
   var t9;
-  if ($[8] !== children || $[9] !== dialogs) {
-    t9 = /*#__PURE__*/React.createElement(DialogContext.Provider, {
-      value: t8
-    }, children, dialogs);
-    $[8] = children;
-    $[9] = dialogs;
-    $[10] = t9;
+  if ($[8] === Symbol["for"]("react.memo_cache_sentinel")) {
+    t9 = {
+      pushDialog: pushDialog,
+      alertDialog: alertDialog,
+      confirmDialog: confirmDialog,
+      closeAll: closeAll
+    };
+    $[8] = t9;
   } else {
-    t9 = $[10];
+    t9 = $[8];
   }
-  return t9;
-};var _default = {};
+  var t10;
+  if ($[9] !== children || $[10] !== dialogs) {
+    t10 = /*#__PURE__*/React.createElement(DialogContext.Provider, {
+      value: t9
+    }, children, dialogs);
+    $[9] = children;
+    $[10] = dialogs;
+    $[11] = t10;
+  } else {
+    t10 = $[11];
+  }
+  return t10;
+};
+function _temp(onClose_2) {
+  return onClose_2();
+}var _default = {};
 function setDialogDefault(value) {
   _default = value;
 }
@@ -1335,4 +1362,21 @@ function getDialogDefault() {
     throw new Error("useConfirmDialog should be used within DialogContext.Provider");
   }
   return value.confirmDialog;
-}exports.Dialog=Dialog;exports.DialogActionButton=DialogActionButton;exports.DialogContextProvider=DialogContextProvider;exports.getDialogDefault=getDialogDefault;exports.setDialogDefault=setDialogDefault;exports.useAlertDialog=useAlertDialog;exports.useConfirmDialog=useConfirmDialog;exports.useDialog=useDialog;
+}function useDialogCommands() {
+  var $ = compilerRuntime.c(2);
+  var value = React.useContext(DialogContext);
+  if (Object.keys(value).length === 0) {
+    throw new Error("useDialogCommands should be used within DialogContext.Provider");
+  }
+  var t0;
+  if ($[0] !== value.closeAll) {
+    t0 = {
+      closeAll: value.closeAll
+    };
+    $[0] = value.closeAll;
+    $[1] = t0;
+  } else {
+    t0 = $[1];
+  }
+  return t0;
+}exports.Dialog=Dialog;exports.DialogActionButton=DialogActionButton;exports.DialogContextProvider=DialogContextProvider;exports.getDialogDefault=getDialogDefault;exports.setDialogDefault=setDialogDefault;exports.useAlertDialog=useAlertDialog;exports.useConfirmDialog=useConfirmDialog;exports.useDialog=useDialog;exports.useDialogCommands=useDialogCommands;
