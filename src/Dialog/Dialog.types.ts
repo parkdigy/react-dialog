@@ -9,7 +9,7 @@ export interface DialogCommands {
 
 export interface DialogProps extends Omit<
   _DialogProps,
-  'ref' | 'open' | 'title' | 'aria-labelledby' | 'content' | 'onClose'
+  'ref' | 'open' | 'title' | 'aria-labelledby' | 'content' | 'onClose' | 'maxWidth'
 > {
   ref?: React.Ref<DialogCommands>;
   content: ReactNode;
@@ -24,6 +24,7 @@ export interface DialogProps extends Omit<
   autoClose?: boolean;
   backdropClose?: boolean;
   escapeClose?: boolean;
+  maxWidth?: _DialogProps['maxWidth'] | number;
   fullHeight?: boolean;
   margin?: number;
   onShow?: () => void;

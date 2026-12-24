@@ -138,11 +138,11 @@ function _unsupportedIterableToArray(r, a) {
     return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
   }
 }var DialogContext = /*#__PURE__*/React.createContext({});var _templateObject$1, _templateObject2, _templateObject3;
-var _excluded$4 = ["ref", "content", "contentProps", "color", "titleIcon", "title", "titleProps", "subTitle", "actions", "margin", "hideClose", "autoClose", "backdropClose", "escapeClose", "fullHeight", "disableEnforceFocus", "onShow", "onRequestClose", "onClose", "onCommands"];
+var _excluded$4 = ["ref", "content", "contentProps", "color", "titleIcon", "title", "titleProps", "subTitle", "actions", "margin", "hideClose", "autoClose", "backdropClose", "escapeClose", "maxWidth", "slotProps", "fullHeight", "disableEnforceFocus", "onShow", "onRequestClose", "onClose", "onCommands"];
 var __disableEnforceFocusListeners = [];
 var Dialog = function Dialog(t0) {
   var _titleProps$style$bac, _titleProps$style, _titleProps$style$col, _titleProps$style2;
-  var $ = compilerRuntime.c(86);
+  var $ = compilerRuntime.c(93);
   var actions;
   var autoClose;
   var backdropClose;
@@ -152,8 +152,10 @@ var Dialog = function Dialog(t0) {
   var fullHeight;
   var hideClose;
   var initDisableEnforceFocus;
+  var initMaxWidth;
   var initOnClose;
   var initOnRequestClose;
+  var initSlotProps;
   var initTitleIcon;
   var onCommands;
   var onShow;
@@ -180,6 +182,8 @@ var Dialog = function Dialog(t0) {
     autoClose = _t.autoClose;
     backdropClose = _t.backdropClose;
     escapeClose = _t.escapeClose;
+    initMaxWidth = _t.maxWidth;
+    initSlotProps = _t.slotProps;
     fullHeight = _t.fullHeight;
     initDisableEnforceFocus = _t.disableEnforceFocus;
     onShow = _t.onShow;
@@ -197,18 +201,20 @@ var Dialog = function Dialog(t0) {
     $[7] = fullHeight;
     $[8] = hideClose;
     $[9] = initDisableEnforceFocus;
-    $[10] = initOnClose;
-    $[11] = initOnRequestClose;
-    $[12] = initTitleIcon;
-    $[13] = onCommands;
-    $[14] = onShow;
-    $[15] = otherProps;
-    $[16] = ref;
-    $[17] = subTitle;
-    $[18] = t1;
-    $[19] = t2;
-    $[20] = title;
-    $[21] = titleProps;
+    $[10] = initMaxWidth;
+    $[11] = initOnClose;
+    $[12] = initOnRequestClose;
+    $[13] = initSlotProps;
+    $[14] = initTitleIcon;
+    $[15] = onCommands;
+    $[16] = onShow;
+    $[17] = otherProps;
+    $[18] = ref;
+    $[19] = subTitle;
+    $[20] = t1;
+    $[21] = t2;
+    $[22] = title;
+    $[23] = titleProps;
   } else {
     actions = $[1];
     autoClose = $[2];
@@ -219,18 +225,20 @@ var Dialog = function Dialog(t0) {
     fullHeight = $[7];
     hideClose = $[8];
     initDisableEnforceFocus = $[9];
-    initOnClose = $[10];
-    initOnRequestClose = $[11];
-    initTitleIcon = $[12];
-    onCommands = $[13];
-    onShow = $[14];
-    otherProps = $[15];
-    ref = $[16];
-    subTitle = $[17];
-    t1 = $[18];
-    t2 = $[19];
-    title = $[20];
-    titleProps = $[21];
+    initMaxWidth = $[10];
+    initOnClose = $[11];
+    initOnRequestClose = $[12];
+    initSlotProps = $[13];
+    initTitleIcon = $[14];
+    onCommands = $[15];
+    onShow = $[16];
+    otherProps = $[17];
+    ref = $[18];
+    subTitle = $[19];
+    t1 = $[20];
+    t2 = $[21];
+    title = $[22];
+    titleProps = $[23];
   }
   var color = t1 === undefined ? "primary" : t1;
   var margin = t2 === undefined ? 32 : t2;
@@ -257,76 +265,96 @@ var Dialog = function Dialog(t0) {
     setDisableEnforceFocus(initDisableEnforceFocus);
   }
   var t3;
-  if ($[22] !== initTitleIcon) {
+  if ($[24] !== initTitleIcon) {
     t3 = initTitleIcon === null || initTitleIcon === void 0 ? void 0 : initTitleIcon.replace(/[A-Z]/g, _temp$1);
-    $[22] = initTitleIcon;
-    $[23] = t3;
+    $[24] = initTitleIcon;
+    $[25] = t3;
   } else {
-    t3 = $[23];
+    t3 = $[25];
   }
   var titleIcon = t3;
   var t4 = (_titleProps$style$bac = titleProps === null || titleProps === void 0 || (_titleProps$style = titleProps.style) === null || _titleProps$style === void 0 ? void 0 : _titleProps$style.backgroundColor) !== null && _titleProps$style$bac !== void 0 ? _titleProps$style$bac : theme.palette[color].main;
   var t5 = (_titleProps$style$col = titleProps === null || titleProps === void 0 || (_titleProps$style2 = titleProps.style) === null || _titleProps$style2 === void 0 ? void 0 : _titleProps$style2.color) !== null && _titleProps$style$col !== void 0 ? _titleProps$style$col : theme.palette[color].contrastText;
   var t6;
-  if ($[24] !== t4 || $[25] !== t5) {
+  if ($[26] !== t4 || $[27] !== t5) {
     t6 = {
       backgroundColor: t4,
       color: t5
     };
-    $[24] = t4;
-    $[25] = t5;
-    $[26] = t6;
+    $[26] = t4;
+    $[27] = t5;
+    $[28] = t6;
   } else {
-    t6 = $[26];
+    t6 = $[28];
   }
   var titleStyle = t6;
   var t7 = title ? 23 : undefined;
   var t8 = actions ? 15 : undefined;
   var t9 = contentProps === null || contentProps === void 0 ? void 0 : contentProps.style;
   var t10;
-  if ($[27] !== t7 || $[28] !== t8 || $[29] !== t9) {
+  if ($[29] !== t7 || $[30] !== t8 || $[31] !== t9) {
     t10 = _objectSpread2({
       paddingTop: t7,
       paddingBottom: t8
     }, t9);
-    $[27] = t7;
-    $[28] = t8;
-    $[29] = t9;
-    $[30] = t10;
+    $[29] = t7;
+    $[30] = t8;
+    $[31] = t9;
+    $[32] = t10;
   } else {
-    t10 = $[30];
+    t10 = $[32];
   }
   var t11;
-  if ($[31] !== contentProps || $[32] !== t10) {
+  if ($[33] !== contentProps || $[34] !== t10) {
     t11 = _objectSpread2(_objectSpread2({}, contentProps), {}, {
       style: t10
     });
-    $[31] = contentProps;
-    $[32] = t10;
-    $[33] = t11;
+    $[33] = contentProps;
+    $[34] = t10;
+    $[35] = t11;
   } else {
-    t11 = $[33];
+    t11 = $[35];
   }
   var finalContentProps = t11;
+  var maxWidth = typeof initMaxWidth === "number" ? undefined : initMaxWidth;
   var t12;
+  if ($[36] !== initMaxWidth || $[37] !== initSlotProps) {
+    var _initSlotProps$paper;
+    t12 = typeof initMaxWidth === "number" ? _objectSpread2(_objectSpread2({}, initSlotProps), {}, {
+      paper: _objectSpread2(_objectSpread2({}, initSlotProps === null || initSlotProps === void 0 ? void 0 : initSlotProps.paper), {}, {
+        sx: initSlotProps !== null && initSlotProps !== void 0 && (_initSlotProps$paper = initSlotProps.paper) !== null && _initSlotProps$paper !== void 0 && _initSlotProps$paper.sx ? [(initSlotProps === null || initSlotProps === void 0 ? void 0 : initSlotProps.paper).sx, {
+          maxWidth: initMaxWidth
+        }] : {
+          maxWidth: initMaxWidth
+        }
+      })
+    }) : initSlotProps;
+    $[36] = initMaxWidth;
+    $[37] = initSlotProps;
+    $[38] = t12;
+  } else {
+    t12 = $[38];
+  }
+  var slotProps = t12;
   var t13;
-  if ($[34] === Symbol["for"]("react.memo_cache_sentinel")) {
-    t12 = function t12() {
+  var t14;
+  if ($[39] === Symbol["for"]("react.memo_cache_sentinel")) {
+    t13 = function t13() {
       var _onShowRef$current;
       (_onShowRef$current = onShowRef.current) === null || _onShowRef$current === void 0 || _onShowRef$current.call(onShowRef);
     };
-    t13 = [];
-    $[34] = t12;
-    $[35] = t13;
+    t14 = [];
+    $[39] = t13;
+    $[40] = t14;
   } else {
-    t12 = $[34];
-    t13 = $[35];
+    t13 = $[39];
+    t14 = $[40];
   }
-  React.useEffect(t12, t13);
-  var t14;
+  React.useEffect(t13, t14);
   var t15;
-  if ($[36] !== initDisableEnforceFocus) {
-    t14 = function t14() {
+  var t16;
+  if ($[41] !== initDisableEnforceFocus) {
+    t15 = function t15() {
       if (initDisableEnforceFocus === undefined) {
         var handler = function handler(disabled) {
           setDisableEnforceFocus(disabled);
@@ -339,82 +367,82 @@ var Dialog = function Dialog(t0) {
         };
       }
     };
-    t15 = [initDisableEnforceFocus];
-    $[36] = initDisableEnforceFocus;
-    $[37] = t14;
-    $[38] = t15;
+    t16 = [initDisableEnforceFocus];
+    $[41] = initDisableEnforceFocus;
+    $[42] = t15;
+    $[43] = t16;
   } else {
-    t14 = $[37];
-    t15 = $[38];
+    t15 = $[42];
+    t16 = $[43];
   }
-  React.useEffect(t14, t15);
-  var t16;
-  if ($[39] !== onCloseRef || $[40] !== theme.transitions.duration.leavingScreen) {
-    t16 = function t16() {
+  React.useEffect(t15, t16);
+  var t17;
+  if ($[44] !== onCloseRef || $[45] !== theme.transitions.duration.leavingScreen) {
+    t17 = function t17() {
       setOpen(false);
       setTimeout(function () {
         var _onCloseRef$current;
         (_onCloseRef$current = onCloseRef.current) === null || _onCloseRef$current === void 0 || _onCloseRef$current.call(onCloseRef);
       }, theme.transitions.duration.leavingScreen);
     };
-    $[39] = onCloseRef;
-    $[40] = theme.transitions.duration.leavingScreen;
-    $[41] = t16;
+    $[44] = onCloseRef;
+    $[45] = theme.transitions.duration.leavingScreen;
+    $[46] = t17;
   } else {
-    t16 = $[41];
+    t17 = $[46];
   }
-  var close = t16;
-  var t17;
-  if ($[42] !== id) {
-    t17 = function t17() {
+  var close = t17;
+  var t18;
+  if ($[47] !== id) {
+    t18 = function t18() {
       return id;
     };
-    $[42] = id;
-    $[43] = t17;
+    $[47] = id;
+    $[48] = t18;
   } else {
-    t17 = $[43];
+    t18 = $[48];
   }
-  var t18;
-  if ($[44] === Symbol["for"]("react.memo_cache_sentinel")) {
-    t18 = function t18() {
+  var t19;
+  if ($[49] === Symbol["for"]("react.memo_cache_sentinel")) {
+    t19 = function t19() {
       var _contentRef$current;
       return (_contentRef$current = contentRef.current) === null || _contentRef$current === void 0 ? void 0 : _contentRef$current.scrollTo({
         top: 0
       });
     };
-    $[44] = t18;
+    $[49] = t19;
   } else {
-    t18 = $[44];
+    t19 = $[49];
   }
-  var t19;
-  if ($[45] !== close || $[46] !== t17) {
-    t19 = {
-      getId: t17,
-      close: close,
-      scrollToTop: t18
-    };
-    $[45] = close;
-    $[46] = t17;
-    $[47] = t19;
-  } else {
-    t19 = $[47];
-  }
-  var commands = t19;
   var t20;
-  if ($[48] !== onCommands) {
-    t20 = function t20(cmd) {
+  if ($[50] !== close || $[51] !== t18) {
+    t20 = {
+      getId: t18,
+      close: close,
+      scrollToTop: t19
+    };
+    $[50] = close;
+    $[51] = t18;
+    $[52] = t20;
+  } else {
+    t20 = $[52];
+  }
+  var commands = t20;
+  var t21;
+  if ($[53] !== onCommands) {
+    t21 = function t21(cmd) {
       return onCommands === null || onCommands === void 0 ? void 0 : onCommands(cmd);
     };
-    $[48] = onCommands;
-    $[49] = t20;
+    $[53] = onCommands;
+    $[54] = t21;
   } else {
-    t20 = $[49];
+    t21 = $[54];
   }
-  reactHook.useForwardRef(ref, commands, t20);
-  var t21;
-  if ($[50] !== autoClose || $[51] !== backdropClose || $[52] !== close || $[53] !== escapeClose || $[54] !== onRequestCloseRef) {
-    t21 = function t21(_, reason) {
-      bb97: switch (reason) {
+  reactHook.useForwardRef(ref, commands, t21);
+  var t22;
+  if ($[55] !== autoClose || $[56] !== backdropClose || $[57] !== close || $[58] !== escapeClose || $[59] !== onRequestCloseRef) {
+    t22 = function t22(_, reason) {
+      bb125: switch (reason) {
         case "backdropClick":
           {
             if (backdropClose) {
@@ -425,7 +453,7 @@ var Dialog = function Dialog(t0) {
                 (_onRequestCloseRef$cu = onRequestCloseRef.current) === null || _onRequestCloseRef$cu === void 0 || _onRequestCloseRef$cu.call(onRequestCloseRef);
               }
             }
-            break bb97;
+            break bb125;
           }
         case "escapeKeyDown":
           {
@@ -440,19 +468,19 @@ var Dialog = function Dialog(t0) {
           }
       }
     };
-    $[50] = autoClose;
-    $[51] = backdropClose;
-    $[52] = close;
-    $[53] = escapeClose;
-    $[54] = onRequestCloseRef;
-    $[55] = t21;
+    $[55] = autoClose;
+    $[56] = backdropClose;
+    $[57] = close;
+    $[58] = escapeClose;
+    $[59] = onRequestCloseRef;
+    $[60] = t22;
   } else {
-    t21 = $[55];
+    t22 = $[60];
   }
-  var handleClose = t21;
-  var t22;
-  if ($[56] !== autoClose || $[57] !== close || $[58] !== onRequestCloseRef) {
-    t22 = function t22() {
+  var handleClose = t22;
+  var t23;
+  if ($[61] !== autoClose || $[62] !== close || $[63] !== onRequestCloseRef) {
+    t23 = function t23() {
       if (autoClose) {
         close();
       } else {
@@ -460,19 +488,19 @@ var Dialog = function Dialog(t0) {
         (_onRequestCloseRef$cu3 = onRequestCloseRef.current) === null || _onRequestCloseRef$cu3 === void 0 || _onRequestCloseRef$cu3.call(onRequestCloseRef);
       }
     };
-    $[56] = autoClose;
-    $[57] = close;
-    $[58] = onRequestCloseRef;
-    $[59] = t22;
+    $[61] = autoClose;
+    $[62] = close;
+    $[63] = onRequestCloseRef;
+    $[64] = t23;
   } else {
-    t22 = $[59];
+    t23 = $[64];
   }
-  var handleCloseClick = t22;
-  var t23 = "".concat(fullHeight ? "Dialog-full-height" : "");
-  var t24 = "dialog-title-".concat(id);
-  var t25;
-  if ($[60] !== color || $[61] !== handleCloseClick || $[62] !== hideClose || $[63] !== subTitle || $[64] !== theme.palette || $[65] !== title || $[66] !== titleIcon || $[67] !== titleProps || $[68] !== titleStyle) {
-    t25 = title && /*#__PURE__*/React.createElement(StyledDialogTitle, _extends({
+  var handleCloseClick = t23;
+  var t24 = "".concat(fullHeight ? "Dialog-full-height" : "");
+  var t25 = "dialog-title-".concat(id);
+  var t26;
+  if ($[65] !== color || $[66] !== handleCloseClick || $[67] !== hideClose || $[68] !== subTitle || $[69] !== theme.palette || $[70] !== title || $[71] !== titleIcon || $[72] !== titleProps || $[73] !== titleStyle) {
+    t26 = title && /*#__PURE__*/React.createElement(StyledDialogTitle, _extends({
       style: titleStyle
     }, titleProps), (titleIcon || title) && /*#__PURE__*/React.createElement(material.Box, {
       sx: {
@@ -504,63 +532,67 @@ var Dialog = function Dialog(t0) {
       },
       onClick: handleCloseClick
     }, /*#__PURE__*/React.createElement(material.Icon, null, "close")));
-    $[60] = color;
-    $[61] = handleCloseClick;
-    $[62] = hideClose;
-    $[63] = subTitle;
-    $[64] = theme.palette;
-    $[65] = title;
-    $[66] = titleIcon;
-    $[67] = titleProps;
-    $[68] = titleStyle;
-    $[69] = t25;
+    $[65] = color;
+    $[66] = handleCloseClick;
+    $[67] = hideClose;
+    $[68] = subTitle;
+    $[69] = theme.palette;
+    $[70] = title;
+    $[71] = titleIcon;
+    $[72] = titleProps;
+    $[73] = titleStyle;
+    $[74] = t26;
   } else {
-    t25 = $[69];
-  }
-  var t26;
-  if ($[70] !== content || $[71] !== finalContentProps) {
-    t26 = /*#__PURE__*/React.createElement(StyledDialogContent, _extends({
-      ref: contentRef
-    }, finalContentProps), content);
-    $[70] = content;
-    $[71] = finalContentProps;
-    $[72] = t26;
-  } else {
-    t26 = $[72];
+    t26 = $[74];
   }
   var t27;
-  if ($[73] !== actions) {
-    t27 = actions && /*#__PURE__*/React.createElement(StyledDialogActions, null, actions);
-    $[73] = actions;
-    $[74] = t27;
+  if ($[75] !== content || $[76] !== finalContentProps) {
+    t27 = /*#__PURE__*/React.createElement(StyledDialogContent, _extends({
+      ref: contentRef
+    }, finalContentProps), content);
+    $[75] = content;
+    $[76] = finalContentProps;
+    $[77] = t27;
   } else {
-    t27 = $[74];
+    t27 = $[77];
   }
   var t28;
-  if ($[75] !== disableEnforceFocus || $[76] !== handleClose || $[77] !== margin || $[78] !== open || $[79] !== otherProps || $[80] !== t23 || $[81] !== t24 || $[82] !== t25 || $[83] !== t26 || $[84] !== t27) {
-    t28 = /*#__PURE__*/React.createElement(StyledDialog, _extends({
-      className: t23,
+  if ($[78] !== actions) {
+    t28 = actions && /*#__PURE__*/React.createElement(StyledDialogActions, null, actions);
+    $[78] = actions;
+    $[79] = t28;
+  } else {
+    t28 = $[79];
+  }
+  var t29;
+  if ($[80] !== disableEnforceFocus || $[81] !== handleClose || $[82] !== margin || $[83] !== maxWidth || $[84] !== open || $[85] !== otherProps || $[86] !== slotProps || $[87] !== t24 || $[88] !== t25 || $[89] !== t26 || $[90] !== t27 || $[91] !== t28) {
+    t29 = /*#__PURE__*/React.createElement(StyledDialog, _extends({
+      className: t24,
       open: open,
       "data-margin": margin,
-      "aria-labelledby": t24,
+      "aria-labelledby": t25,
       disableEnforceFocus: disableEnforceFocus,
+      maxWidth: maxWidth,
+      slotProps: slotProps,
       onClose: handleClose
-    }, otherProps), t25, t26, t27);
-    $[75] = disableEnforceFocus;
-    $[76] = handleClose;
-    $[77] = margin;
-    $[78] = open;
-    $[79] = otherProps;
-    $[80] = t23;
-    $[81] = t24;
-    $[82] = t25;
-    $[83] = t26;
-    $[84] = t27;
-    $[85] = t28;
+    }, otherProps), t26, t27, t28);
+    $[80] = disableEnforceFocus;
+    $[81] = handleClose;
+    $[82] = margin;
+    $[83] = maxWidth;
+    $[84] = open;
+    $[85] = otherProps;
+    $[86] = slotProps;
+    $[87] = t24;
+    $[88] = t25;
+    $[89] = t26;
+    $[90] = t27;
+    $[91] = t28;
+    $[92] = t29;
   } else {
-    t28 = $[85];
+    t29 = $[92];
   }
-  return t28;
+  return t29;
 };
 Dialog.setDisableEnforceFocus = function (disabled) {
   __disableEnforceFocusListeners.forEach(function (listener) {

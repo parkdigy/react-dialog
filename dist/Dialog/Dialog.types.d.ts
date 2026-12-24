@@ -5,7 +5,7 @@ export interface DialogCommands {
     close(): void;
     scrollToTop(): void;
 }
-export interface DialogProps extends Omit<_DialogProps, 'ref' | 'open' | 'title' | 'aria-labelledby' | 'content' | 'onClose'> {
+export interface DialogProps extends Omit<_DialogProps, 'ref' | 'open' | 'title' | 'aria-labelledby' | 'content' | 'onClose' | 'maxWidth'> {
     ref?: React.Ref<DialogCommands>;
     content: ReactNode;
     contentProps?: Partial<Omit<DialogContentProps, 'children'>>;
@@ -19,6 +19,7 @@ export interface DialogProps extends Omit<_DialogProps, 'ref' | 'open' | 'title'
     autoClose?: boolean;
     backdropClose?: boolean;
     escapeClose?: boolean;
+    maxWidth?: _DialogProps['maxWidth'] | number;
     fullHeight?: boolean;
     margin?: number;
     onShow?: () => void;

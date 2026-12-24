@@ -34,6 +34,8 @@ const Dialog = ({
   autoClose,
   backdropClose,
   escapeClose,
+  maxWidth: initMaxWidth,
+  slotProps: initSlotProps,
   fullHeight,
   disableEnforceFocus: initDisableEnforceFocus,
   onShow,
@@ -95,6 +97,21 @@ const Dialog = ({
       ...contentProps?.style,
     },
   };
+
+  const maxWidth = typeof initMaxWidth === 'number' ? undefined : initMaxWidth;
+
+  const slotProps =
+    typeof initMaxWidth === 'number'
+      ? {
+          ...initSlotProps,
+          paper: {
+            ...initSlotProps?.paper,
+            sx: (initSlotProps?.paper as any)?.sx
+              ? [(initSlotProps?.paper as any).sx, { maxWidth: initMaxWidth }]
+              : { maxWidth: initMaxWidth },
+          },
+        }
+      : initSlotProps;
 
   /********************************************************************************************************************
    * Effect
@@ -193,6 +210,8 @@ const Dialog = ({
       data-margin={margin}
       aria-labelledby={`dialog-title-${id}`}
       disableEnforceFocus={disableEnforceFocus}
+      maxWidth={maxWidth}
+      slotProps={slotProps}
       onClose={handleClose}
       {...otherProps}
     >
