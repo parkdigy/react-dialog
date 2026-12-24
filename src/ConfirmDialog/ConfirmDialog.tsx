@@ -61,9 +61,10 @@ const ConfirmDialog = ({
       actions={
         <>
           <DialogActionButton
-            variant='contained'
+            variant='outlined'
             size='large'
-            style={{ flex: 1, color: '#fff', backgroundColor: '#9f9f9f' }}
+            color={color}
+            style={{ flex: 1 }}
             {...cancelButtonProps}
             onClick={() => onCancel && onCancel(commands)}
           >
@@ -73,7 +74,7 @@ const ConfirmDialog = ({
             variant='contained'
             size='large'
             color={color}
-            style={{ flex: 1 }}
+            style={{ flex: 1, fontWeight: 600 }}
             {...confirmButtonProps}
             onClick={() => onConfirm && onConfirm(commands)}
           >

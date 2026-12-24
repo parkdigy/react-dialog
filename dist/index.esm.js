@@ -747,7 +747,8 @@ var AlertDialog = function AlertDialog(t0) {
   var t9;
   if ($[19] === Symbol["for"]("react.memo_cache_sentinel")) {
     t9 = {
-      flex: 1
+      flex: 1,
+      fontWeight: 600
     };
     $[19] = t9;
   } else {
@@ -806,7 +807,7 @@ var AlertDialog = function AlertDialog(t0) {
   return t12;
 };var _excluded$1 = ["ref", "content", "color", "style", "maxWidth", "confirmButtonLabel", "confirmButtonProps", "cancelButtonLabel", "cancelButtonProps", "onShow", "onClose", "onConfirm", "onCancel", "onCommands"];
 var ConfirmDialog = function ConfirmDialog(t0) {
-  var $ = c(58);
+  var $ = c(59);
   var cancelButtonProps;
   var color;
   var confirmButtonProps;
@@ -968,9 +969,7 @@ var ConfirmDialog = function ConfirmDialog(t0) {
   var t12;
   if ($[30] === Symbol["for"]("react.memo_cache_sentinel")) {
     t12 = {
-      flex: 1,
-      color: "#fff",
-      backgroundColor: "#9f9f9f"
+      flex: 1
     };
     $[30] = t12;
   } else {
@@ -987,42 +986,45 @@ var ConfirmDialog = function ConfirmDialog(t0) {
     t13 = $[32];
   }
   var t14;
-  if ($[33] !== cancelButtonLabel || $[34] !== cancelButtonProps || $[35] !== t13) {
+  if ($[33] !== cancelButtonLabel || $[34] !== cancelButtonProps || $[35] !== color || $[36] !== t13) {
     t14 = /*#__PURE__*/React.createElement(DialogActionButton, _extends({
-      variant: "contained",
+      variant: "outlined",
       size: "large",
+      color: color,
       style: t12
     }, cancelButtonProps, {
       onClick: t13
     }), cancelButtonLabel);
     $[33] = cancelButtonLabel;
     $[34] = cancelButtonProps;
-    $[35] = t13;
-    $[36] = t14;
+    $[35] = color;
+    $[36] = t13;
+    $[37] = t14;
   } else {
-    t14 = $[36];
+    t14 = $[37];
   }
   var t15;
-  if ($[37] === Symbol["for"]("react.memo_cache_sentinel")) {
+  if ($[38] === Symbol["for"]("react.memo_cache_sentinel")) {
     t15 = {
-      flex: 1
+      flex: 1,
+      fontWeight: 600
     };
-    $[37] = t15;
+    $[38] = t15;
   } else {
-    t15 = $[37];
+    t15 = $[38];
   }
   var t16;
-  if ($[38] !== onConfirm) {
+  if ($[39] !== onConfirm) {
     t16 = function t16() {
       return onConfirm && onConfirm(commands);
     };
-    $[38] = onConfirm;
-    $[39] = t16;
+    $[39] = onConfirm;
+    $[40] = t16;
   } else {
-    t16 = $[39];
+    t16 = $[40];
   }
   var t17;
-  if ($[40] !== color || $[41] !== confirmButtonLabel || $[42] !== confirmButtonProps || $[43] !== t16) {
+  if ($[41] !== color || $[42] !== confirmButtonLabel || $[43] !== confirmButtonProps || $[44] !== t16) {
     t17 = /*#__PURE__*/React.createElement(DialogActionButton, _extends({
       variant: "contained",
       size: "large",
@@ -1031,25 +1033,25 @@ var ConfirmDialog = function ConfirmDialog(t0) {
     }, confirmButtonProps, {
       onClick: t16
     }), confirmButtonLabel);
-    $[40] = color;
-    $[41] = confirmButtonLabel;
-    $[42] = confirmButtonProps;
-    $[43] = t16;
-    $[44] = t17;
+    $[41] = color;
+    $[42] = confirmButtonLabel;
+    $[43] = confirmButtonProps;
+    $[44] = t16;
+    $[45] = t17;
   } else {
-    t17 = $[44];
+    t17 = $[45];
   }
   var t18;
-  if ($[45] !== t14 || $[46] !== t17) {
+  if ($[46] !== t14 || $[47] !== t17) {
     t18 = /*#__PURE__*/React.createElement(React.Fragment, null, t14, t17);
-    $[45] = t14;
-    $[46] = t17;
-    $[47] = t18;
+    $[46] = t14;
+    $[47] = t17;
+    $[48] = t18;
   } else {
-    t18 = $[47];
+    t18 = $[48];
   }
   var t19;
-  if ($[48] !== color || $[49] !== maxWidth || $[50] !== props || $[51] !== t11 || $[52] !== t18 || $[53] !== t6 || $[54] !== t7 || $[55] !== t8 || $[56] !== t9) {
+  if ($[49] !== color || $[50] !== maxWidth || $[51] !== props || $[52] !== t11 || $[53] !== t18 || $[54] !== t6 || $[55] !== t7 || $[56] !== t8 || $[57] !== t9) {
     t19 = /*#__PURE__*/React.createElement(Dialog, _extends({
       ref: dialogRef,
       maxWidth: maxWidth,
@@ -1063,18 +1065,18 @@ var ConfirmDialog = function ConfirmDialog(t0) {
       content: t11,
       actions: t18
     }));
-    $[48] = color;
-    $[49] = maxWidth;
-    $[50] = props;
-    $[51] = t11;
-    $[52] = t18;
-    $[53] = t6;
-    $[54] = t7;
-    $[55] = t8;
-    $[56] = t9;
-    $[57] = t19;
+    $[49] = color;
+    $[50] = maxWidth;
+    $[51] = props;
+    $[52] = t11;
+    $[53] = t18;
+    $[54] = t6;
+    $[55] = t7;
+    $[56] = t8;
+    $[57] = t9;
+    $[58] = t19;
   } else {
-    t19 = $[57];
+    t19 = $[58];
   }
   return t19;
 };var ErrorCatcher = withErrorBoundary(function (_ref) {

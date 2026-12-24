@@ -30,7 +30,9 @@ const TestDialog = ({ onShow, onClose }: Props) => {
       }
       actions={
         <>
-          <DialogActionButton onClick={() => dialogRef.current?.close()}>Close</DialogActionButton>
+          <DialogActionButton variant='contained' onClick={() => dialogRef.current?.close()}>
+            Close
+          </DialogActionButton>
         </>
       }
       autoClose

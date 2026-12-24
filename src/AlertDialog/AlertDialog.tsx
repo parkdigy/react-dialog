@@ -61,7 +61,7 @@ const AlertDialog = ({
         <DialogActionButton
           variant='contained'
           size='large'
-          style={{ flex: 1 }}
+          style={{ flex: 1, fontWeight: 600 }}
           color={color}
           {...confirmButtonProps}
           onClick={() => dialogRef.current?.close()}
